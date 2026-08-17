@@ -1,0 +1,29 @@
+# ========================
+# Node / Next.js (Frontend)
+# ========================
+node_modules/
+.next/
+out/
+build/
+.env*.local
+
+# ========================
+# Java / Spring (Backend)
+# ========================
+target/
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
+
+# ========================
+# IDEs y SO (Archivos ocultos)
+# ========================
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
