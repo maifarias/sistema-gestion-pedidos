@@ -54,13 +54,15 @@ public class GestorService {
             Filamento filamentoReal = filamentoRepo.findById(item.getFilamentoId())
                     .orElseThrow(() -> new RuntimeException("Filamento no encontrado con ID: " + item.getFilamentoId()));
             
+            Double descuentoReq = item.getDescuento() != null ? item.getDescuento() : 0.0;
             // Pasamos 'config' y 'nuevoPedido' como parámetros
             DetallePedido detalle = crearDetalle(
                     varianteReal,
                     filamentoReal,
                     item.getCantidad(),
                     config,
-                    nuevoPedido
+                    nuevoPedido,
+                    descuentoReq
             );
             detalle.setObservaciones(item.getObservaciones());
             detalles.add(detalle);
@@ -76,7 +78,7 @@ public class GestorService {
 
 
     // 1. Calcular UNA línea (Detalle)
-    public DetallePedido crearDetalle(VarianteModelo variante, Filamento filamento, int cantidad, Configuracion config, Pedido pedido) {
+    public DetallePedido crearDetalle(VarianteModelo variante, Filamento filamento, int cantidad, Configuracion config, Pedido pedido, Double descuento) {
 
         // El gestor usa la calculadora
         Double precioUnitario = calculadora.calcularPrecioUnitario(variante, filamento, config);
@@ -86,6 +88,7 @@ public class GestorService {
         detalle.setFilamento(filamento);
         detalle.setCantidad(cantidad);
         detalle.setPrecioUnitario(precioUnitario);
+        detalle.setDescuento(descuento);
 
         detalle.setPedido(pedido);
 

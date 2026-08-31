@@ -8,4 +8,5 @@ public class ItemRequest {
     private Long filamentoId;
     private Integer cantidad;
     private String observaciones;
+    private Double descuento;
 }

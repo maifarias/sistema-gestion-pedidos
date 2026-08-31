@@ -20,15 +20,16 @@ public class CalculadoraDePrecios {
         String tipoFilamento = filamento.getTipo().toUpperCase().replace(" ", "_");
 
         if(tipoFilamento.equals("PLA")) {
-        costoMaterial = variante.getGramosNecesarios() * configuracion.getCostoFilamentoNormal();
+            costoMaterial = variante.getGramosNecesarios() * (configuracion.getCostoFilamentoNormal() / 1000.0);
         } else if (tipoFilamento.equals("PLA_SILK")) {
-            costoMaterial = variante.getGramosNecesarios() * configuracion.getCostoFilamentoSilk();
+            costoMaterial = variante.getGramosNecesarios() * (configuracion.getCostoFilamentoSilk() / 1000.0);
         }
 
         double costoImpresion = variante.getHorasNecesarias() * configuracion.getCostoHoraImpresion();
         double costoDiseño = variante.getModelo().getHorasDisenoNecesarias() * configuracion.getCostoHoraDiseño();
         double costoBase = variante.getModelo().getCategoria().getCostoInsumoBase();
 
-        return (costoMaterial + costoImpresion + costoDiseño + costoBase) * configuracion.getPorcentajeGanancia();
+        double precioSinRedondeo = (costoMaterial + costoImpresion + costoDiseño + costoBase) * configuracion.getPorcentajeGanancia();
+        return Math.round(precioSinRedondeo / 100.0) * 100.0;
     }
 }

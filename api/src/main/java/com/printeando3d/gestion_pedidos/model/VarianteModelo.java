@@ -20,7 +20,7 @@ public class VarianteModelo {
     private Double alto;
     private Double profundidad;
     private int gramosNecesarios;
-    private int horasNecesarias;
+    private Double horasNecesarias;
     private String descripcion;
 
     @ManyToOne
