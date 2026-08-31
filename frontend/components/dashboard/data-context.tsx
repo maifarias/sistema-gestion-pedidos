@@ -16,7 +16,7 @@ import {
   initialDeliveries,
 } from "@/lib/mock-data"
 
-type NewOrderInput = {
+export type NewOrderInput = {
   clientName: string
   clientSurname: string
   clientPhone: string
@@ -26,6 +26,7 @@ type NewOrderInput = {
   quantity: number
   description: string
   total: number
+  discount?: number
 }
 
 type DataContextValue = {
@@ -36,11 +37,11 @@ type DataContextValue = {
   deliveries: Delivery[]
   addOrder: (input: NewOrderInput) => void
   addCategory: (name: string) => void
-  addModel: (categoryId: string, name: string) => void
+  addModel: (categoryId: string, name: string, designHours: number) => void
   addVariant: (
     categoryId: string,
     modelId: string,
-    variant: { name: string; dimensions: string; printHours: number; designHours: number; grams: number },
+    variant: { name: string; dimensions: string; printHours: number; grams: number },
   ) => void
   restockFilament: (type: FilamentType, color: string, kilograms: number, costPerKg: number) => void
   updateSettings: (settings: Settings) => void
@@ -93,9 +94,10 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
             return {
               id: String(m.id),
               name: m.descripcion,
+              designHours: m.horasDisenoNecesarias,
               variants: variantesDeMod.map((v: any) => ({
                 id: String(v.id),
-                name: `Variante ${v.id}`, // En Java no le pusimos nombre, usamos su ID
+                name: v.descripcion || `Variante ${v.id}`, // Usamos la descripción guardada
                 dimensions: `${v.ancho}x${v.alto}x${v.profundidad} cm`,
                 printHours: v.horasNecesarias,
                 designHours: m.horasDisenoNecesarias, // Las horas de diseño vienen del modelo padre
@@ -159,6 +161,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
                 filamentoId: Number(input.filamentId),
                 cantidad: input.quantity,
                 observaciones: input.description,
+                descuento: input.discount || 0,
               },
             ],
           }),
@@ -220,14 +223,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       })
   }, [])
 
-  const addModel = React.useCallback((categoryId: string, name: string) => {
+  const addModel = React.useCallback((categoryId: string, name: string, designHours: number) => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/modelos`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         descripcion: name,
         esPersonalizado: false,
-        horasDisenoNecesarias: 0,
+        horasDisenoNecesarias: designHours, // Acá mandamos el valor real
         categoria: { id: Number(categoryId) },
       }),
     })
@@ -235,7 +238,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       .then((data) => {
         setCategories((prev) =>
           prev.map((c) =>
-            c.id === categoryId ? { ...c, models: [...c.models, { id: String(data.id), name: data.descripcion, variants: [] }] } : c
+            c.id === categoryId ? { ...c, models: [...c.models, { id: String(data.id), name: data.descripcion, designHours: designHours, variants: [] }] } : c
           )
         )
       })
@@ -245,10 +248,9 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     (
       categoryId: string,
       modelId: string,
-      variant: { name: string; dimensions: string; printHours: number; designHours: number; grams: number }
+      variant: { name: string; dimensions: string; printHours: number; grams: number }
     ) => {
-      // v0 envía las dimensiones como un texto "10x10x10". Lo separamos en números:
-      const dims = variant.dimensions.split("x").map(Number)
+      const dims = variant.dimensions.split("x").map(d => Number(d.replace(',', '.')))
       fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/variantes`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -280,7 +282,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
                                 name: data.descripcion,
                                 dimensions: `${data.ancho}x${data.alto}x${data.profundidad} cm`,
                                 printHours: data.horasNecesarias,
-                                designHours: variant.designHours,
+                                designHours: m.designHours || 0, // Hereda visualmente el del modelo
                                 grams: data.gramosNecesarios,
                               },
                             ],
@@ -293,7 +295,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           )
         })
     },
-    []
+    [categories]
   )
 
   const restockFilament = React.useCallback(

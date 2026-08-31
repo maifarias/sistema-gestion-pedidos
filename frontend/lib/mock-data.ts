@@ -34,6 +34,7 @@ export type Variant = {
 export type Model = {
   id: string
   name: string
+  designHours?: number
   variants: Variant[]
 }
 
@@ -184,10 +185,11 @@ export function calculatePrice({
   quantity: number
 }): { material: number; printing: number; design: number; unit: number; total: number } {
   if (!variant) return { material: 0, printing: 0, design: 0, unit: 0, total: 0 }
-  const material = (variant.grams / 1000) * (filamentCostPerKg || baseCost)
+  const material = (variant.grams / 1000) * baseCost
   const printing = variant.printHours * settings.printCostPerHour
   const design = variant.designHours * settings.designCostPerHour
-  const unit = (material + printing + design) * settings.profitMargin
+  let unit = (material + printing + design) * settings.profitMargin
+  unit = Math.round(unit / 100) * 100
   return {
     material,
     printing,

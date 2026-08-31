@@ -41,6 +41,7 @@ export function CatalogAddDialog({
   // Model
   const [modelCategoryId, setModelCategoryId] = React.useState("")
   const [modelName, setModelName] = React.useState("")
+  const [modelDesign, setModelDesign] = React.useState("")
 
   // Variant
   const [varCategoryId, setVarCategoryId] = React.useState("")
@@ -48,7 +49,6 @@ export function CatalogAddDialog({
   const [varName, setVarName] = React.useState("")
   const [varDimensions, setVarDimensions] = React.useState("")
   const [varPrint, setVarPrint] = React.useState("")
-  const [varDesign, setVarDesign] = React.useState("")
   const [varGrams, setVarGrams] = React.useState("")
 
   const varCategory = categories.find((c) => c.id === varCategoryId)
@@ -59,12 +59,12 @@ export function CatalogAddDialog({
     setCategoryName("")
     setModelCategoryId("")
     setModelName("")
+    setModelDesign("")
     setVarCategoryId("")
     setVarModelId("")
     setVarName("")
     setVarDimensions("")
     setVarPrint("")
-    setVarDesign("")
     setVarGrams("")
   }
 
@@ -77,7 +77,8 @@ export function CatalogAddDialog({
 
   function submitModel() {
     if (!modelCategoryId || !modelName.trim()) return
-    addModel(modelCategoryId, modelName.trim())
+    // Usamos el .replace para evitar tu bug de la coma
+    addModel(modelCategoryId, modelName.trim(), Number(modelDesign.replace(',', '.')) || 0)
     onDone(`Model "${modelName.trim()}" added`)
     reset()
   }
@@ -87,11 +88,9 @@ export function CatalogAddDialog({
     addVariant(varCategoryId, varModelId, {
       name: varName.trim(),
       dimensions: varDimensions.trim() || "—",
-      printHours: Number(varPrint) || 0,
-      designHours: Number(varDesign) || 0,
+      printHours: Number(varPrint.replace(',', '.')) || 0,
       grams: Number(varGrams) || 0,
     })
-    onDone(`Variant "${varName.trim()}" added`)
     onDone(`Variante "${varName.trim()}" añadida`)
     reset()
   }
@@ -134,7 +133,7 @@ export function CatalogAddDialog({
             <FieldGroup>
               <Field>
                 <FieldLabel>Categoría</FieldLabel>
-                <Select value={modelCategoryId} onValueChange={setModelCategoryId}>
+                <Select value={modelCategoryId} onValueChange={(v) => setModelCategoryId(v as string)}>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Seleccionar categoría">
                       {() => modelCategory?.name ?? "Seleccionar categoría"}
@@ -160,6 +159,17 @@ export function CatalogAddDialog({
                   onChange={(e) => setModelName(e.target.value)}
                 />
               </Field>
+              <Field>
+                <FieldLabel htmlFor="model-design">Diseño (h)</FieldLabel>
+                <Input
+                  id="model-design"
+                  type="number"
+                  min={0}
+                  step="0.5"
+                  value={modelDesign}
+                  onChange={(e) => setModelDesign(e.target.value)}
+                />
+              </Field>
             </FieldGroup>
             <Button
               className="mt-4 w-full"
@@ -178,7 +188,7 @@ export function CatalogAddDialog({
                   <Select
                     value={varCategoryId}
                     onValueChange={(v) => {
-                      setVarCategoryId(v)
+                      setVarCategoryId(v as string)
                       setVarModelId("")
                     }}
                   >
@@ -200,7 +210,7 @@ export function CatalogAddDialog({
                 </Field>
                 <Field>
                   <FieldLabel>Modelo</FieldLabel>
-                  <Select value={varModelId} onValueChange={setVarModelId} disabled={!varCategory}>
+                  <Select value={varModelId} onValueChange={(v) => setVarModelId(v as string)} disabled={!varCategory}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Modelo">
                         {() => varModel?.name ?? "Modelo"}
@@ -230,10 +240,6 @@ export function CatalogAddDialog({
                 <Field>
                   <FieldLabel htmlFor="var-print">Impresión (h)</FieldLabel>
                   <Input id="var-print" type="number" min={0} step="0.5" value={varPrint} onChange={(e) => setVarPrint(e.target.value)} />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="var-design">Diseño (h)</FieldLabel>
-                  <Input id="var-design" type="number" min={0} step="0.5" value={varDesign} onChange={(e) => setVarDesign(e.target.value)} />
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="var-grams">Gramos</FieldLabel>

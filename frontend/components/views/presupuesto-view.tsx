@@ -39,6 +39,7 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
   const [variantId, setVariantId] = React.useState<string>("")
   const [filamentId, setFilamentId] = React.useState<string>("")
   const [quantity, setQuantity] = React.useState<number>(1)
+  const [discount, setDiscount] = React.useState<number>(0)
   const [description, setDescription] = React.useState<string>("")
 
   const [name, setName] = React.useState<string>("")
@@ -84,6 +85,10 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
       toast.error("Complete el producto y el nombre del cliente.")
       return
     }
+    
+    const discountValue = price.total * (discount / 100)
+    const finalTotal = Math.max(0, price.total - discountValue)
+
     // Le mandamos todos los datos separados para que addOrder haga su magia
     addOrder({
       clientName: name,
@@ -94,10 +99,11 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
       filamentId,
       quantity,
       description,
-      total: price.total,
+      discount: discountValue,
+      total: finalTotal,
     })
     toast.success("Pedido creado correctamente", { 
-      description: `${buildProductLabel()} · ${formatCurrency(price.total)}` 
+      description: `${buildProductLabel()} · ${formatCurrency(finalTotal)}` 
     })
     onCreated?.()
   }
@@ -126,7 +132,7 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field>
                   <FieldLabel>Categoría</FieldLabel>
-                  <Select value={categoryId} onValueChange={handleCategory}>
+                  <Select value={categoryId} onValueChange={(v) => handleCategory(v as string)}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Elegir del catálogo...">
                         {() => category?.name ?? "Select category"}
@@ -145,7 +151,7 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
                 </Field>
                 <Field>
                   <FieldLabel>Modelo</FieldLabel>
-                  <Select value={modelId} onValueChange={handleModel} disabled={!category}>
+                  <Select value={modelId} onValueChange={(v) => handleModel(v as string)} disabled={!category}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select model">
                         {() => model?.name ?? "Select model"}
@@ -164,7 +170,7 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
                 </Field>
                 <Field>
                   <FieldLabel>Variante</FieldLabel>
-                  <Select value={variantId} onValueChange={setVariantId} disabled={!model}>
+                  <Select value={variantId} onValueChange={(v) => setVariantId(v as string)} disabled={!model}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select variant">
                         {() => variant?.name ?? "Select variant"}
@@ -186,7 +192,7 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field className="sm:col-span-2">
                   <FieldLabel>Tipo de Filamento y Color</FieldLabel>
-                  <Select value={filamentId} onValueChange={setFilamentId}>
+                  <Select value={filamentId} onValueChange={(v) => setFilamentId(v as string)}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select filament">
                         {() =>
@@ -209,12 +215,26 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="quantity">Cantidad</FieldLabel>
+                  <div className="flex items-center gap-4">
+                    <Input
+                      id="quantity"
+                      type="number"
+                      min={1}
+                      value={quantity}
+                      onChange={(e) => setQuantity(Number(e.target.value) || 1)}
+                      className="w-24"
+                    />
+                  </div>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="discount">Descuento (%)</FieldLabel>
                   <Input
-                    id="quantity"
+                    id="discount"
                     type="number"
-                    min={1}
-                    value={quantity}
-                    onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                    min={0}
+                    max={100}
+                    value={discount}
+                    onChange={(e) => setDiscount(Number(e.target.value) || 0)}
                   />
                 </Field>
               </div>
@@ -299,12 +319,18 @@ export function PresupuestoView({ onCreated }: { onCreated?: () => void }) {
                 <span>Quantity</span>
                 <span className="tabular-nums">×{quantity}</span>
               </div>
+              {discount > 0 && (
+                <div className="flex justify-between font-medium text-emerald-500">
+                  <span>Descuento ({discount}%)</span>
+                  <span className="tabular-nums">-{formatCurrency(price.total * (discount / 100))}</span>
+                </div>
+              )}
             </div>
             <Separator />
             <div className="flex items-end justify-between">
               <span className="text-foreground">Precio Final</span>
               <span className="text-3xl font-semibold tracking-tight tabular-nums">
-                {formatCurrency(price.total)}
+                {formatCurrency(Math.max(0, price.total - (price.total * (discount / 100))))}
               </span>
             </div>
             <div className="flex flex-col gap-2 pt-1">

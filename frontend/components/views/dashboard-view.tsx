@@ -51,7 +51,7 @@ export function DashboardView() {
     // Las ordenamos por fecha (las más próximas arriba)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
 
-  const confirmed = orders.filter((o) => o.status === "CONFIRMADO").length
+  const confirmed = orders.filter((o) => ["COORDINAR_ENTREGA", "ENTREGA_COORDINADA", "ENTREGADO"].includes(o.status)).length
   const revenue = orders
     .filter((o) => o.status !== "MANDAR_DISEÑO")
     .reduce((sum, o) => sum + o.total, 0)
@@ -132,7 +132,7 @@ export function DashboardView() {
                     <TableCell className="pl-6">
                       <div className="flex flex-col">
                         <span className="font-medium">{order.client}</span>
-                        <span className="text-xs text-muted-foreground">{order.product}</span>
+                        <span className="text-xs text-muted-foreground">{order.items[0]?.productName || "Producto"}</span>
                       </div>
                     </TableCell>
                     <TableCell className="text-muted-foreground">{formatDate(order.date)}</TableCell>
