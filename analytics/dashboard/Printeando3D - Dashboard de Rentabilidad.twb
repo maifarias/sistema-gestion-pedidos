@@ -1,0 +1,2239 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20262.26.0819.2015                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='7730734654a0d578ed087dde972ce05e40babae97ffe2bcf6600756575785612' _.fcp.WorkbookFingerprinting.true...creator-author-id='7730734654a0d578ed087dde972ce05e40babae97ffe2bcf6600756575785612' _.fcp.WorkbookFingerprinting.true...creator-license-type='public' _.fcp.WorkbookFingerprinting.true...creator-machine-id='31bb3807bb697dd681d913538cbded13aad1ad8461a6b6a2b8b35b86d952dc83' _.fcp.WorkbookFingerprinting.true...license-type='public' _.fcp.WorkbookFingerprinting.true...machine-id='31bb3807bb697dd681d913538cbded13aad1ad8461a6b6a2b8b35b86d952dc83' original-version='18.1' source-build='2026.2.2 (20262.26.0819.2015)' source-platform='win' version='18.1' xml:base='https://public.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+  </document-format-change-manifest>
+  <repository-location id='Printeando3D-DashboarddeRentabilidad' path='/workbooks' revision='1.2' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='data_tableau_2026-08' inline='true' name='federated.05m1oqu076z4ru1bknobx171o6iq' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='data_tableau_2026-08' name='textscan.1v01ka41kht20o1ak926p0unlhui'>
+            <connection class='textscan' directory='F:/sistema-gestion-pedidos/analytics/data' filename='data_tableau_2026-08.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1v01ka41kht20o1ak926p0unlhui' name='data_tableau_2026-08.csv' table='[data_tableau_2026-08#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='es_ES' separator=','>
+            <column datatype='integer' name='pedido_id' ordinal='0' />
+            <column datatype='date' name='fecha' ordinal='1' />
+            <column datatype='integer' name='anio' ordinal='2' />
+            <column datatype='integer' name='mes' ordinal='3' />
+            <column datatype='string' name='estado_pedido' ordinal='4' />
+            <column datatype='string' name='facturacion_pedido' ordinal='5' />
+            <column datatype='string' name='cliente' ordinal='6' />
+            <column datatype='integer' name='cantidad' ordinal='7' />
+            <column datatype='string' name='precio_unitario' ordinal='8' />
+            <column datatype='string' name='descuento' ordinal='9' />
+            <column datatype='string' name='subtotal' ordinal='10' />
+            <column datatype='string' name='variante' ordinal='11' />
+            <column datatype='integer' name='gramos_necesarios' ordinal='12' />
+            <column datatype='string' name='horas_impresion' ordinal='13' />
+            <column datatype='string' name='modelo' ordinal='14' />
+            <column datatype='string' name='es_personalizado' ordinal='15' />
+            <column datatype='string' name='horas_diseno' ordinal='16' />
+            <column datatype='string' name='categoria' ordinal='17' />
+            <column datatype='string' name='costo_insumo_base' ordinal='18' />
+            <column datatype='string' name='tipo_filamento' ordinal='19' />
+            <column datatype='string' name='color_filamento' ordinal='20' />
+            <column datatype='string' name='costo_por_kg_real' ordinal='21' />
+            <column datatype='string' name='conf_costo_hora_impresion' ordinal='22' />
+            <column datatype='string' name='conf_costo_hora_diseno' ordinal='23' />
+            <column datatype='string' name='conf_porcentaje_ganancia' ordinal='24' />
+            <column datatype='string' name='conf_costo_pla_por_gramo' ordinal='25' />
+            <column datatype='string' name='conf_costo_silk_por_gramo' ordinal='26' />
+            <column datatype='string' name='conf_costo_mantenimiento' ordinal='27' />
+            <column datatype='string' name='costo_material' ordinal='28' />
+            <column datatype='string' name='costo_impresion' ordinal='29' />
+            <column datatype='string' name='costo_diseno' ordinal='30' />
+            <column datatype='string' name='costo_base' ordinal='31' />
+            <column datatype='string' name='costo_sin_material' ordinal='32' />
+            <column datatype='string' name='costo_total' ordinal='33' />
+            <column datatype='string' name='margen' ordinal='34' />
+            <column datatype='string' name='margen_pct' ordinal='35' />
+            <column datatype='boolean' name='es_rentable' ordinal='36' />
+            <column datatype='string' name='serpapi_precio_pla_por_gramo' ordinal='37' />
+            <column datatype='string' name='serpapi_precio_silk_por_gramo' ordinal='38' />
+            <column datatype='string' name='costo_material_mercado' ordinal='39' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;es&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;€&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;es_ES&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot;.&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pedido_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[pedido_id]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>pedido_id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fecha</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[fecha]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>fecha</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>anio</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[anio]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>anio</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>mes</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[mes]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>mes</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>estado_pedido</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[estado_pedido]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>estado_pedido</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>facturacion_pedido</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[facturacion_pedido]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>facturacion_pedido</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cliente</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[cliente]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>cliente</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cantidad</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[cantidad]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>cantidad</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>precio_unitario</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[precio_unitario]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>precio_unitario</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>descuento</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[descuento]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>descuento</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>subtotal</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[subtotal]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>subtotal</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>variante</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[variante]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>variante</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>gramos_necesarios</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[gramos_necesarios]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>gramos_necesarios</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>horas_impresion</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[horas_impresion]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>horas_impresion</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>modelo</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[modelo]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>modelo</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>es_personalizado</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[es_personalizado]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>es_personalizado</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>horas_diseno</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[horas_diseno]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>horas_diseno</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>categoria</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[categoria]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>categoria</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_insumo_base</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_insumo_base]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_insumo_base</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tipo_filamento</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[tipo_filamento]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>tipo_filamento</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>color_filamento</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[color_filamento]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>color_filamento</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_por_kg_real</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_por_kg_real]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_por_kg_real</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_costo_hora_impresion</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_costo_hora_impresion]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_costo_hora_impresion</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_costo_hora_diseno</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_costo_hora_diseno]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_costo_hora_diseno</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_porcentaje_ganancia</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_porcentaje_ganancia]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_porcentaje_ganancia</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_costo_pla_por_gramo</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_costo_pla_por_gramo]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_costo_pla_por_gramo</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_costo_silk_por_gramo</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_costo_silk_por_gramo]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_costo_silk_por_gramo</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conf_costo_mantenimiento</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conf_costo_mantenimiento]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>conf_costo_mantenimiento</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <approx-count>1</approx-count>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_material</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_material]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_material</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_impresion</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_impresion]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_impresion</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_diseno</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_diseno]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_diseno</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_base</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_base]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_base</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_sin_material</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_sin_material]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_sin_material</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_total</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_total]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_total</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>margen</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[margen]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>margen</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>margen_pct</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[margen_pct]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>margen_pct</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>es_rentable</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[es_rentable]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>es_rentable</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>serpapi_precio_pla_por_gramo</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[serpapi_precio_pla_por_gramo]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>serpapi_precio_pla_por_gramo</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>serpapi_precio_silk_por_gramo</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[serpapi_precio_silk_por_gramo]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>serpapi_precio_silk_por_gramo</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>costo_material_mercado</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[costo_material_mercado]</local-name>
+            <parent-name>[data_tableau_2026-08.csv]</parent-name>
+            <remote-alias>costo_material_mercado</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LES_RES' />
+            <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='data_tableau_2026-08.csv' datatype='table' name='[__tableau_internal_object_id__].[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]' role='measure' type='quantitative' />
+      <column datatype='real' datatype-customized='true' name='[facturacion_pedido]' role='dimension' type='ordinal' />
+      <column datatype='real' datatype-customized='true' name='[margen]' role='dimension' type='ordinal' />
+      <column datatype='real' datatype-customized='true' name='[margen_pct]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='es_ES' class='hyper' dbname='C:/Users/Mai/AppData/Local/Temp/TableauTemp/#TableauTemp_1qc1y581trylmw19xke4x1ok6ydy.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='08/30/2026 09:11:59 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>pedido_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[pedido_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>pedido_id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>604</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>fecha</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[fecha]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>fecha</remote-alias>
+              <ordinal>1</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>254</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>anio</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[anio]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>anio</remote-alias>
+              <ordinal>2</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>mes</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[mes]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>mes</remote-alias>
+              <ordinal>3</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>estado_pedido</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[estado_pedido]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>estado_pedido</remote-alias>
+              <ordinal>4</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>facturacion_pedido</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[facturacion_pedido]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>facturacion_pedido</remote-alias>
+              <ordinal>5</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>295</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>cliente</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[cliente]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cliente</remote-alias>
+              <ordinal>6</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>336</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>cantidad</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[cantidad]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cantidad</remote-alias>
+              <ordinal>7</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>33</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>precio_unitario</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[precio_unitario]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>precio_unitario</remote-alias>
+              <ordinal>8</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>265</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>descuento</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[descuento]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>descuento</remote-alias>
+              <ordinal>9</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>32</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>subtotal</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[subtotal]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>subtotal</remote-alias>
+              <ordinal>10</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>297</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>variante</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[variante]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>variante</remote-alias>
+              <ordinal>11</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>gramos_necesarios</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[gramos_necesarios]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>gramos_necesarios</remote-alias>
+              <ordinal>12</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>horas_impresion</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[horas_impresion]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>horas_impresion</remote-alias>
+              <ordinal>13</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>modelo</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[modelo]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>modelo</remote-alias>
+              <ordinal>14</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>es_personalizado</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[es_personalizado]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>es_personalizado</remote-alias>
+              <ordinal>15</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>horas_diseno</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[horas_diseno]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>horas_diseno</remote-alias>
+              <ordinal>16</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>categoria</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[categoria]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>categoria</remote-alias>
+              <ordinal>17</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_insumo_base</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_insumo_base]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_insumo_base</remote-alias>
+              <ordinal>18</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tipo_filamento</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[tipo_filamento]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>tipo_filamento</remote-alias>
+              <ordinal>19</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>color_filamento</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[color_filamento]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>color_filamento</remote-alias>
+              <ordinal>20</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_por_kg_real</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_por_kg_real]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_por_kg_real</remote-alias>
+              <ordinal>21</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_costo_hora_impresion</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_costo_hora_impresion]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_costo_hora_impresion</remote-alias>
+              <ordinal>22</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_costo_hora_diseno</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_costo_hora_diseno]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_costo_hora_diseno</remote-alias>
+              <ordinal>23</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_porcentaje_ganancia</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_porcentaje_ganancia]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_porcentaje_ganancia</remote-alias>
+              <ordinal>24</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_costo_pla_por_gramo</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_costo_pla_por_gramo]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_costo_pla_por_gramo</remote-alias>
+              <ordinal>25</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_costo_silk_por_gramo</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_costo_silk_por_gramo]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_costo_silk_por_gramo</remote-alias>
+              <ordinal>26</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>conf_costo_mantenimiento</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[conf_costo_mantenimiento]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>conf_costo_mantenimiento</remote-alias>
+              <ordinal>27</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_material</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_material]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_material</remote-alias>
+              <ordinal>28</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>92</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_impresion</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_impresion]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_impresion</remote-alias>
+              <ordinal>29</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>56</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_diseno</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_diseno]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_diseno</remote-alias>
+              <ordinal>30</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>39</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_base</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_base]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_base</remote-alias>
+              <ordinal>31</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_sin_material</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_sin_material]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_sin_material</remote-alias>
+              <ordinal>32</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>78</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_total</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_total]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_total</remote-alias>
+              <ordinal>33</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>110</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>margen</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[margen]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>margen</remote-alias>
+              <ordinal>34</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>398</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>margen_pct</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[margen_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>margen_pct</remote-alias>
+              <ordinal>35</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>373</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>es_rentable</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[es_rentable]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>es_rentable</remote-alias>
+              <ordinal>36</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>serpapi_precio_pla_por_gramo</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[serpapi_precio_pla_por_gramo]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>serpapi_precio_pla_por_gramo</remote-alias>
+              <ordinal>37</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>serpapi_precio_silk_por_gramo</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[serpapi_precio_silk_por_gramo]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>serpapi_precio_silk_por_gramo</remote-alias>
+              <ordinal>38</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>costo_material_mercado</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[costo_material_mercado]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>costo_material_mercado</remote-alias>
+              <ordinal>39</ordinal>
+              <family>data_tableau_2026-08.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>32</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LES_RES' />
+              <object-id>[data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Argentina&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='data_tableau_2026-08.csv' id='data_tableau_2026-08.csv_D97C7C0E855546488F112F503D0AB331'>
+            <properties context=''>
+              <relation connection='textscan.1v01ka41kht20o1ak926p0unlhui' name='data_tableau_2026-08.csv' table='[data_tableau_2026-08#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='es_ES' separator=','>
+                  <column datatype='integer' name='pedido_id' ordinal='0' />
+                  <column datatype='date' name='fecha' ordinal='1' />
+                  <column datatype='integer' name='anio' ordinal='2' />
+                  <column datatype='integer' name='mes' ordinal='3' />
+                  <column datatype='string' name='estado_pedido' ordinal='4' />
+                  <column datatype='string' name='facturacion_pedido' ordinal='5' />
+                  <column datatype='string' name='cliente' ordinal='6' />
+                  <column datatype='integer' name='cantidad' ordinal='7' />
+                  <column datatype='string' name='precio_unitario' ordinal='8' />
+                  <column datatype='string' name='descuento' ordinal='9' />
+                  <column datatype='string' name='subtotal' ordinal='10' />
+                  <column datatype='string' name='variante' ordinal='11' />
+                  <column datatype='integer' name='gramos_necesarios' ordinal='12' />
+                  <column datatype='string' name='horas_impresion' ordinal='13' />
+                  <column datatype='string' name='modelo' ordinal='14' />
+                  <column datatype='string' name='es_personalizado' ordinal='15' />
+                  <column datatype='string' name='horas_diseno' ordinal='16' />
+                  <column datatype='string' name='categoria' ordinal='17' />
+                  <column datatype='string' name='costo_insumo_base' ordinal='18' />
+                  <column datatype='string' name='tipo_filamento' ordinal='19' />
+                  <column datatype='string' name='color_filamento' ordinal='20' />
+                  <column datatype='string' name='costo_por_kg_real' ordinal='21' />
+                  <column datatype='string' name='conf_costo_hora_impresion' ordinal='22' />
+                  <column datatype='string' name='conf_costo_hora_diseno' ordinal='23' />
+                  <column datatype='string' name='conf_porcentaje_ganancia' ordinal='24' />
+                  <column datatype='string' name='conf_costo_pla_por_gramo' ordinal='25' />
+                  <column datatype='string' name='conf_costo_silk_por_gramo' ordinal='26' />
+                  <column datatype='string' name='conf_costo_mantenimiento' ordinal='27' />
+                  <column datatype='string' name='costo_material' ordinal='28' />
+                  <column datatype='string' name='costo_impresion' ordinal='29' />
+                  <column datatype='string' name='costo_diseno' ordinal='30' />
+                  <column datatype='string' name='costo_base' ordinal='31' />
+                  <column datatype='string' name='costo_sin_material' ordinal='32' />
+                  <column datatype='string' name='costo_total' ordinal='33' />
+                  <column datatype='string' name='margen' ordinal='34' />
+                  <column datatype='string' name='margen_pct' ordinal='35' />
+                  <column datatype='boolean' name='es_rentable' ordinal='36' />
+                  <column datatype='string' name='serpapi_precio_pla_por_gramo' ordinal='37' />
+                  <column datatype='string' name='serpapi_precio_silk_por_gramo' ordinal='38' />
+                  <column datatype='string' name='costo_material_mercado' ordinal='39' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Facturación Mensual'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='data_tableau_2026-08' name='federated.05m1oqu076z4ru1bknobx171o6iq' />
+          </datasources>
+          <datasource-dependencies datasource='federated.05m1oqu076z4ru1bknobx171o6iq'>
+            <column datatype='real' datatype-customized='true' name='[facturacion_pedido]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[fecha]' role='dimension' type='ordinal' />
+            <column-instance column='[fecha]' derivation='Month' name='[mn:fecha:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[facturacion_pedido]' derivation='Sum' name='[sum:facturacion_pedido:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.05m1oqu076z4ru1bknobx171o6iq].[mn:fecha:ok]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05m1oqu076z4ru1bknobx171o6iq].[sum:facturacion_pedido:qk]</rows>
+        <cols>[federated.05m1oqu076z4ru1bknobx171o6iq].[mn:fecha:ok]</cols>
+      </table>
+      <simple-id uuid='{E5190D2D-DE13-4DDC-9380-4AC37CC7674E}' />
+    </worksheet>
+    <worksheet name='Rentabilidad por Categoría'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='data_tableau_2026-08' name='federated.05m1oqu076z4ru1bknobx171o6iq' />
+          </datasources>
+          <datasource-dependencies datasource='federated.05m1oqu076z4ru1bknobx171o6iq'>
+            <column-instance column='[margen_pct]' derivation='Avg' name='[avg:margen_pct:qk]' pivot='key' type='quantitative' />
+            <column datatype='string' name='[categoria]' role='dimension' type='nominal' />
+            <column datatype='real' datatype-customized='true' name='[margen]' role='dimension' type='ordinal' />
+            <column datatype='real' datatype-customized='true' name='[margen_pct]' role='measure' type='quantitative' />
+            <column-instance column='[categoria]' derivation='None' name='[none:categoria:nk]' pivot='key' type='nominal' />
+            <column-instance column='[margen]' derivation='Sum' name='[sum:margen:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.05m1oqu076z4ru1bknobx171o6iq].[avg:margen_pct:qk]' value='n#,##0&quot;%&quot;;-#,##0&quot;%&quot;' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.05m1oqu076z4ru1bknobx171o6iq].[avg:margen_pct:qk]' value='p0.00%' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:categoria:nk]' />
+              <text column='[federated.05m1oqu076z4ru1bknobx171o6iq].[avg:margen_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05m1oqu076z4ru1bknobx171o6iq].[sum:margen:qk]</rows>
+        <cols>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:categoria:nk]</cols>
+      </table>
+      <simple-id uuid='{EA1F44DF-BECF-4CB8-BEC6-3499EB199034}' />
+    </worksheet>
+    <worksheet name='Top 5 Clientes'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='data_tableau_2026-08' name='federated.05m1oqu076z4ru1bknobx171o6iq' />
+          </datasources>
+          <datasource-dependencies datasource='federated.05m1oqu076z4ru1bknobx171o6iq'>
+            <column datatype='string' name='[cliente]' role='dimension' type='nominal' />
+            <column datatype='real' datatype-customized='true' name='[facturacion_pedido]' role='dimension' type='ordinal' />
+            <column-instance column='[cliente]' derivation='None' name='[none:cliente:nk]' pivot='key' type='nominal' />
+            <column-instance column='[facturacion_pedido]' derivation='Sum' name='[sum:facturacion_pedido:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]'>
+            <groupfilter count='5' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
+              <groupfilter direction='DESC' expression='SUM([facturacion_pedido])' function='order' user:ui-marker='order'>
+                <groupfilter function='level-members' level='[none:cliente:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.05m1oqu076z4ru1bknobx171o6iq].[sum:facturacion_pedido:qk]' shelf='rows' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]</rows>
+        <cols>[federated.05m1oqu076z4ru1bknobx171o6iq].[sum:facturacion_pedido:qk]</cols>
+      </table>
+      <simple-id uuid='{B69FA10E-6381-4B2A-8F76-58C7F6D22522}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <style />
+      <size maxheight='860' maxwidth='650' minheight='560' minwidth='420' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98140' id='8' param='horz' type-v2='layout-flow' w='97538' x='1231' y='930'>
+            <zone h='98140' id='6' type-v2='layout-basic' w='97538' x='1231' y='930'>
+              <zone h='36744' id='3' name='Facturación Mensual' w='97538' x='1231' y='930'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='30000' id='5' name='Top 5 Clientes' w='97538' x='1231' y='69070'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='31396' id='10' name='Rentabilidad por Categoría' w='97538' x='1231' y='37674'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='850' minheight='850' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='18' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98140' id='17' param='vert' type-v2='layout-flow' w='97538' x='1231' y='930'>
+                <zone fixed-size='280' h='36744' id='3' is-fixed='true' name='Facturación Mensual' w='97538' x='1231' y='930'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='262' h='31396' id='10' is-fixed='true' name='Rentabilidad por Categoría' w='97538' x='1231' y='37674'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='250' h='30000' id='5' is-fixed='true' name='Top 5 Clientes' w='97538' x='1231' y='69070'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{DC48B1B0-A997-4796-ADEB-88D4CFA06CEB}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Facturación Mensual'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card pane-specification-id='0' param='[federated.05m1oqu076z4ru1bknobx171o6iq].[mn:fecha:ok]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[:Measure Names]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[mn:fecha:ok]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:facturacion_pedido:nk]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:facturacion_pedido:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6B8984D2-0A62-482D-BBA4-70BF5B2B3FF2}' />
+    </window>
+    <window class='worksheet' name='Top 5 Clientes'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card pane-specification-id='0' param='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:facturacion_pedido:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{D3130CDB-ACC1-4D5A-B559-293D7C859A9A}' />
+    </window>
+    <window class='worksheet' name='Rentabilidad por Categoría'>
+      <cards>
+        <edge name='left'>
+          <strip size='278'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card pane-specification-id='0' param='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:categoria:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:categoria:nk]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:margen:nk]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:margen:ok]</field>
+            <field>[federated.05m1oqu076z4ru1bknobx171o6iq].[none:margen_pct:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{91D4E179-3733-4640-9983-B62841BB7F23}' />
+    </window>
+    <window class='dashboard' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Facturación Mensual'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Rentabilidad por Categoría'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Top 5 Clientes'>
+          <highlight field='[federated.05m1oqu076z4ru1bknobx171o6iq].[none:cliente:nk]'>
+            <bucket-selection />
+          </highlight>
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{B253925C-4A0E-493F-A2B6-D3C722E02D94}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Dashboard 1' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='192' name='Facturación Mensual' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='192' name='Rentabilidad por Categoría' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='179' name='Top 5 Clientes' width='192'>
+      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
+      5v8DVcF+lyJXfCgAAAAASUVORK5CYII=
+    </thumbnail>
+  </thumbnails>
+</workbook>

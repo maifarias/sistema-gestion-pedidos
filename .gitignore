@@ -27,3 +27,20 @@ target/
 *.sw?
 .DS_Store
 Thumbs.db
+
+# ========================
+# Python / Analytics
+# ========================
+analytics/.env
+analytics/venv/
+analytics/.venv/
+analytics/__pycache__/
+analytics/**/__pycache__/
+analytics/**/*.pyc
+analytics/.ipynb_checkpoints/
+analytics/**/.ipynb_checkpoints/
+
+# Reportes generados localmente (pueden contener datos reales)
+analytics/reports/*.xlsx
+analytics/reports/*.pdf
+analytics/data/data_tableau_*.csv
